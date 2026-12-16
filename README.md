@@ -2,14 +2,16 @@
 
 Branch Desk is an Android and web app for assigning branch tasks, tracking status, and sending in-app reminders.
 
-[Project site](https://aashupokemon.github.io/Branch-desk/) · [Download the Android APK](https://aashupokemon.github.io/Branch-desk/downloads/branch-desk.apk)
+[Try the browser prototype](https://aashupokemon.github.io/Branch-desk/prototype/) · [Project site](https://aashupokemon.github.io/Branch-desk/) · [Download the Android APK](https://aashupokemon.github.io/Branch-desk/downloads/branch-desk.apk)
+
+The prototype runs in your browser with sample tasks and no sign-up. Try assigning a task and sending a reminder as **Manager**, then sign out and choose the assignee to try **My Tasks**. Changes stay in the browser. Use **Reset demo** to start over.
 
 ## What each role can do
 
 - **Manager** sees every team's assignments, creates and reassigns tasks, and sends in-app reminders.
 - **Team member** sees only their own assignments and reminders and can update task status.
 
-The Android app connects to a Branch Desk server. GitHub Pages hosts this project's information and APK download. For access from anywhere, run the server on a separate HTTPS host and give each team member a Branch Desk account.
+The Android app connects to a Branch Desk server. GitHub Pages hosts the interactive browser prototype and APK download.
 
 ## Install on Android
 
@@ -68,5 +70,7 @@ Add team-member accounts from **Team**. Tasks, accounts, and reminders are saved
 ## Build and check the source
 
 Run `npm run check` to check the Node.js server and browser JavaScript. Run `npm test` to verify assignment, per-user access, status changes, reminders, and persistent storage. The server and tests have no package dependencies.
+
+After editing `public/app.js` or `public/styles.css`, run `npm run sync:prototype` to update the matching assets published with the browser prototype.
 
 To build the Android client, open the `android/` folder as a project in Android Studio. It uses Android SDK 35 and Android Gradle Plugin 8.9.1. Android Studio can build an APK using a local signing key. Use the signed APK from the project site for installs that should share the published app's signing identity.

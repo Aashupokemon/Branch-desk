@@ -2,6 +2,7 @@ const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const toast = document.querySelector('#toast');
 const state = { data: null, page: '', filter: 'All', member: '', query: '', demo: false };
+const prototypeRequest = window.branchDeskPrototypeRequest;
 const statuses = ['To do', 'In progress', 'Done'];
 let toastTimer;
 
@@ -17,6 +18,7 @@ const brand = '<div class="brand"><span class="brand-mark" aria-hidden="true"><b
 const statusClass = { 'To do': 'todo', 'In progress': 'progress', 'Done': 'done' };
 
 async function api(url, method = 'GET', body) {
+  if (prototypeRequest) return prototypeRequest(url, method, body);
   const options = { method };
   if (body !== undefined) {
     options.headers = { 'Content-Type': 'application/json' };
@@ -69,6 +71,11 @@ function showToast(message) {
 }
 
 function showLogin() {
+  const chooseMember = prototypeRequest
+    ? '<label class="prototype-role-label" for="prototype-member">Team member</label><select id="prototype-member">' +
+      window.branchDeskPrototypeMembers.map(person => '<option value="' + escape(person.id) + '">' + escape(person.name) + '</option>').join('') +
+      '</select>'
+    : '';
   app.innerHTML = `
     <main class="login-layout">
       <section class="login-cover">
@@ -79,14 +86,17 @@ function showLogin() {
       <section class="login-main">
         <div class="login-panel">
           <div class="login-mobile-brand">${brand}</div>
-          <h1>Sign in</h1><p class="section-description">Use your Branch Desk account to get started.</p>
-          <form id="login-form">
+          <h1>${prototypeRequest ? 'Try Branch Desk' : 'Sign in'}</h1>
+          <p class="section-description">${prototypeRequest ? 'Choose a role to try the prototype with sample tasks.' : 'Use your Branch Desk account to get started.'}</p>
+          ${prototypeRequest ? '<p class="form-error" role="alert" hidden></p>' : `<form id="login-form">
             <label>Email address<input type="email" name="email" autocomplete="username" required></label>
             <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
             <p class="form-error" role="alert" hidden></p>
             <button class="button primary login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
-          </form>
-          ${state.demo ? '<div class="demo-access"><p>Explore the demo</p><div><button class="button secondary" data-action="demo" data-id="manager">Manager</button><button class="button secondary" data-action="demo" data-id="asha">Team member</button></div></div>' : ''}
+          </form>`}
+          ${state.demo ? (prototypeRequest
+            ? '<div class="prototype-roles"><button class="button primary" data-action="demo" data-id="manager">Open manager dashboard</button><div>' + chooseMember + '<button class="button secondary" data-action="demo" data-id="selected-member">Open My Tasks</button></div></div>'
+            : '<div class="demo-access"><p>Explore the demo</p><div><button class="button secondary" data-action="demo" data-id="manager">Manager</button><button class="button secondary" data-action="demo" data-id="asha">Team member</button></div></div>') : ''}
         </div>
       </section>
     </main>`;
@@ -233,7 +243,8 @@ function taskPage() {
 }
 
 function teamPage() {
-  return `${pageHeader('Team', 'See who’s available and how work is distributed.', '<button class="button primary" data-action="new-member"><span aria-hidden="true">＋</span> Add member</button>')}
+  const addMember = prototypeRequest ? '' : '<button class="button primary" data-action="new-member"><span aria-hidden="true">＋</span> Add member</button>';
+  return `${pageHeader('Team', 'See assignments by team member.', addMember)}
     <section class="card team-panel">${state.data.members.length ? state.data.members.map(workloadRow).join('') : '<div class="empty"><strong>No team members yet</strong><p>Add a member to start assigning tasks.</p></div>'}</section>`;
 }
 
@@ -413,9 +424,10 @@ document.addEventListener('click', async event => {
   try {
     if (action === 'demo') {
       button.disabled = true;
-      const form = document.querySelector('#login-form');
+      const form = document.querySelector('#login-form') || document.querySelector('.login-panel');
       formMessage(form, '');
-      await logIn({ email: id + '@branch.test', password: 'BranchDemo26!' });
+      const demoId = id === 'selected-member' ? document.querySelector('#prototype-member').value : id;
+      await logIn({ email: demoId + '@branch.test', password: 'BranchDemo26!' });
     } else if (action === 'logout') {
       await api('logout', 'POST', {});
       loggedOut();
@@ -446,7 +458,7 @@ document.addEventListener('click', async event => {
     }
   } catch (error) {
     if (action === 'demo') {
-      formMessage(document.querySelector('#login-form'), error.message);
+      formMessage(document.querySelector('#login-form') || document.querySelector('.login-panel'), error.message);
     } else {
       if (error.status === 401) loggedOut();
       showToast(error.message);

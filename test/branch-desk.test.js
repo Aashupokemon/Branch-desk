@@ -140,8 +140,11 @@ test('the Pages homepage links to the bundled styles, APK and screenshot', () =>
   const docs = path.join(root, 'docs');
   const index = fs.readFileSync(path.join(docs, 'index.html'), 'utf8');
   const relativeAssets = [...index.matchAll(/(?:href|src)="\.\/([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(relativeAssets.sort(), ['downloads/branch-desk.apk', 'images/manager-dashboard.png', 'styles.css']);
-  for (const asset of relativeAssets) assert.ok(fs.statSync(path.join(docs, asset)).isFile());
+  assert.deepEqual(relativeAssets.sort(), ['downloads/branch-desk.apk', 'images/manager-dashboard.png', 'prototype/', 'prototype/', 'styles.css']);
+  for (const asset of relativeAssets) {
+    const assetPath = asset.endsWith('/') ? path.join(docs, asset, 'index.html') : path.join(docs, asset);
+    assert.ok(fs.statSync(assetPath).isFile());
+  }
   const apk = fs.readFileSync(path.join(docs, 'downloads', 'branch-desk.apk'));
   assert.equal(apk.readUInt32LE(0), 0x04034b50);
 });
