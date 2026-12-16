@@ -2,7 +2,7 @@
 
 Branch Desk is an Android and web app for assigning branch tasks, tracking status, and sending in-app reminders.
 
-[Try the browser prototype](https://aashupokemon.github.io/Branch-desk/prototype/) · [Project site](https://aashupokemon.github.io/Branch-desk/) · [Download the Android APK](https://aashupokemon.github.io/Branch-desk/downloads/branch-desk.apk)
+[Try the browser prototype](https://aashupokemon.github.io/Branch-desk/prototype/) · [Project site](https://aashupokemon.github.io/Branch-desk/) · [Download the offline Android APK](https://aashupokemon.github.io/Branch-desk/downloads/branch-desk-offline-prototype.apk)
 
 The prototype runs in your browser with sample tasks and no sign-up. Try assigning a task and sending a reminder as **Manager**, then sign out and choose the assignee to try **My Tasks**. Changes stay in the browser. Use **Reset demo** to start over.
 
@@ -11,12 +11,12 @@ The prototype runs in your browser with sample tasks and no sign-up. Try assigni
 - **Manager** sees every team's assignments, creates and reassigns tasks, and sends in-app reminders.
 - **Team member** sees only their own assignments and reminders and can update task status.
 
-The Android app connects to a Branch Desk server. GitHub Pages hosts the interactive browser prototype and APK download.
+The offline Android prototype includes sample data and saves changes on each device. It runs without a server on Android 7.0 or later.
 
-## Install on Android
+## Install the server-connected Android app
 
 1. On the Windows computer hosting your tasks, double-click **Start Android Server.cmd**. Keep its window open and note the printed **Wi-Fi** or **Ethernet** address. Close any existing Branch Desk server window before starting this one.
-2. On an Android 7.0 or later phone, open **Branch Desk.apk** and follow the phone's installation prompts. Put the phone and host computer on the same Wi-Fi or local network.
+2. On an Android 7.0 or later phone, open the [server-connected APK](https://aashupokemon.github.io/Branch-desk/downloads/branch-desk.apk) and follow the phone's installation prompts. Put the phone and host computer on the same Wi-Fi or local network.
 3. Open **Branch Desk**, enter the printed address including `http://` and the port, and tap **Connect**. Use that same address on each phone.
 4. Select **Manager** or **Team member** to try the sample accounts. For accounts you create under **Team**, sign in with the assigned email and password.
 
@@ -73,4 +73,4 @@ Run `npm run check` to check the Node.js server and browser JavaScript. Run `npm
 
 After editing `public/app.js` or `public/styles.css`, run `npm run sync:prototype` to update the matching assets published with the browser prototype.
 
-To build the Android client, open the `android/` folder as a project in Android Studio. It uses Android SDK 35 and Android Gradle Plugin 8.9.1. Android Studio can build an APK using a local signing key. Use the signed APK from the project site for installs that should share the published app's signing identity.
+To build the server-connected Android client, open the `android/` folder as a project in Android Studio. It uses Android SDK 35 and Android Gradle Plugin 8.9.1. Android Studio can build an APK using a local signing key. Use the signed server-connected APK above for installs that should share its signing identity.
