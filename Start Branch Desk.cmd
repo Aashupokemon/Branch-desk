@@ -1,0 +1,11 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+where node.exe >nul 2>&1
+if errorlevel 1 (
+    echo Branch Desk needs Node.js to run.
+    pause
+    exit /b 1
+)
+node server.js --open
+if errorlevel 1 pause

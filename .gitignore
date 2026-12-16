@@ -1,0 +1,13 @@
+/data/
+/.env*
+/node_modules/
+*.tmp
+/.idea/
+/android/.gradle/
+/android/.idea/
+/android/**/build/
+local.properties
+*.jks
+*.keystore
+*.p12
+signing-password.txt

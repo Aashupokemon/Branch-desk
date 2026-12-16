@@ -1,0 +1,10 @@
+<resources>
+    <style name="BranchTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#145849</item>
+        <item name="android:statusBarColor">#132B2A</item>
+        <item name="android:navigationBarColor">#132B2A</item>
+        <item name="android:windowBackground">#F5F7F3</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

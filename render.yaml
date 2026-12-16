@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: branch-desk
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/settings
+    disk:
+      name: branch-desk-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BRANCH_DESK_HOSTED
+        value: "1"
+      - key: BRANCH_DESK_DATA
+        value: /var/data/branch-desk.json
+      - key: BRANCH_DESK_MANAGER_EMAIL
+        sync: false
+      - key: BRANCH_DESK_MANAGER_PASSWORD
+        sync: false
